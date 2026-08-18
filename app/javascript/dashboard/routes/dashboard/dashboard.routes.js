@@ -16,6 +16,8 @@ import NoAccounts from './noAccounts/Index.vue';
 import OnboardingAccountDetails from './onboarding/Index.vue';
 import OnboardingInboxSetup from './onboarding/InboxSetup.vue';
 
+import { routes as crmRoutes } from './crm/crm.routes';
+
 export default {
   routes: [
     {
@@ -23,6 +25,7 @@ export default {
       component: AppContainer,
       children: [
         ...captainRoutes,
+        ...crmRoutes,
         ...inboxRoutes,
         ...conversation.routes,
         ...settings.routes,

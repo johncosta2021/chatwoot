@@ -322,6 +322,7 @@ Rails.application.routes.draw do
             end
           end
           resource :notification_settings, only: [:show, :update]
+          resource :crm_settings, only: [:show, :update]
 
           resources :teams do
             resources :team_members, only: [:index, :create] do

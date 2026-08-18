@@ -1,0 +1,13 @@
+{
+  "CRM": {
+    "OPEN_NEW_TAB": "Abrir em nova aba ↗",
+    "NO_URL_CONFIGURED": "Nenhuma URL foi configurada.",
+    "KANBAN": "Kanban",
+    "CADASTROS": "Cadastros",
+    "AGENTES": "Agentes",
+    "CONFIGURACOES": "Configurações",
+    "CARREGANDO": "Carregando configurações do CRM...",
+    "SALVO_COM_SUCESSO": "Configurações salvas com sucesso.",
+    "SALVAR": "Salvar configurações"
+  }
+}

@@ -12,6 +12,8 @@ import { vOnClickOutside } from '@vueuse/components';
 import { FEATURE_FLAGS } from 'dashboard/featureFlags';
 import { useWindowSize, useEventListener } from '@vueuse/core';
 
+import { getSidebarExtensions } from './extensions';
+
 import Button from 'dashboard/components-next/button/Button.vue';
 import SidebarGroup from './SidebarGroup.vue';
 import SidebarProfileMenu from './SidebarProfileMenu.vue';
@@ -571,6 +573,14 @@ const menuItems = computed(() => {
         },
       ],
     },
+
+    // Integração do Botão CRM ...
+    ...getSidebarExtensions({
+      t,
+      accountScopedRoute,
+      accountId,
+    }),
+
     ...(isCallsAvailable.value
       ? [
           {
