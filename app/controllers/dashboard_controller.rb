@@ -86,7 +86,10 @@ class DashboardController < ActionController::Base
       AZURE_APP_ID: GlobalConfigService.load('AZURE_APP_ID', ''),
       GIT_SHA: GIT_HASH,
       ALLOWED_LOGIN_METHODS: allowed_login_methods,
-      ACTIVE_PLATFORM_BANNERS: active_platform_banners
+      ACTIVE_PLATFORM_BANNERS: active_platform_banners,
+      CRM_KANBAN_URL: ENV.fetch('CRM_KANBAN_URL', ''),
+      CRM_CADASTROS_URL: ENV.fetch('CRM_CADASTROS_URL', ''),
+      CRM_AGENTES_URL: ENV.fetch('CRM_AGENTES_URL', '')
     }
   end
 

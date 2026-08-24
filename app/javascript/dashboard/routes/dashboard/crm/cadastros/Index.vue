@@ -2,23 +2,17 @@
 import { ref, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import crmSettingsAPI from 'dashboard/api/crmSettings';
+import { getCrmSettings } from 'dashboard/components-next/sidebar/extensions/crm/useCrmSettings';
 import ExternalApp from '../components/ExternalApp.vue';
 
 const { t } = useI18n();
 
 const cadastrosUrl = ref('');
 
-const loadSettings = async () => {
-  try {
-    const response = await crmSettingsAPI.get();
-    cadastrosUrl.value = response.data.cadastros_url || '';
-  } catch {
-    cadastrosUrl.value = '';
-  }
-};
-
-onMounted(loadSettings);
+onMounted(() => {
+  const { cadastros_url } = getCrmSettings();
+  cadastrosUrl.value = cadastros_url;
+});
 </script>
 
 <template>

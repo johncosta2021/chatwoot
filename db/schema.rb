@@ -925,16 +925,6 @@ ActiveRecord::Schema[7.1].define(version: 2026_08_14_000000) do
     t.index ["user_id"], name: "index_copilot_threads_on_user_id"
   end
 
-  create_table "crm_settings", force: :cascade do |t|
-    t.bigint "account_id", null: false
-    t.string "key", null: false
-    t.text "value"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["account_id", "key"], name: "index_crm_settings_on_account_id_and_key", unique: true
-    t.index ["account_id"], name: "index_crm_settings_on_account_id"
-  end
-
   create_table "csat_survey_responses", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "conversation_id", null: false
@@ -1601,7 +1591,6 @@ ActiveRecord::Schema[7.1].define(version: 2026_08_14_000000) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
-  add_foreign_key "crm_settings", "accounts"
   add_foreign_key "campaign_recipients", "accounts", on_delete: :cascade
   add_foreign_key "campaign_recipients", "campaigns", on_delete: :cascade
   add_foreign_key "campaign_recipients", "contacts", on_delete: :cascade

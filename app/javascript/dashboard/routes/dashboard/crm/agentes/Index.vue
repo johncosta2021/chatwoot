@@ -2,23 +2,17 @@
 import { ref, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import crmSettingsAPI from 'dashboard/api/crmSettings';
+import { getCrmSettings } from 'dashboard/components-next/sidebar/extensions/crm/useCrmSettings';
 import ExternalApp from '../components/ExternalApp.vue';
 
 const { t } = useI18n();
 
 const agentesUrl = ref('');
 
-const loadSettings = async () => {
-  try {
-    const response = await crmSettingsAPI.get();
-    agentesUrl.value = response.data.agentes_url || '';
-  } catch {
-    agentesUrl.value = '';
-  }
-};
-
-onMounted(loadSettings);
+onMounted(() => {
+  const { agentes_url } = getCrmSettings();
+  agentesUrl.value = agentes_url;
+});
 </script>
 
 <template>

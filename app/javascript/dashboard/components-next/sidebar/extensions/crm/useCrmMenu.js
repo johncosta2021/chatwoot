@@ -1,7 +1,7 @@
 import { getCrmSettings } from './useCrmSettings';
 
-export function useCrmMenu({ accountScopedRoute, accountId }) {
-  const crmSettings = getCrmSettings(accountId.value);
+export function useCrmMenu({ accountScopedRoute }) {
+  const crmSettings = getCrmSettings();
 
   const children = [];
 
@@ -28,12 +28,6 @@ export function useCrmMenu({ accountScopedRoute, accountId }) {
       to: accountScopedRoute('crm_agentes'),
     });
   }
-
-  children.push({
-    name: 'Config',
-    label: 'Configurações',
-    to: accountScopedRoute('crm_settings_index'),
-  });
 
   return {
     name: 'CRM',

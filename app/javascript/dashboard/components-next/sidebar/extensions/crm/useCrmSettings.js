@@ -1,41 +1,11 @@
-import { reactive } from 'vue';
-import crmSettingsAPI from 'dashboard/api/crmSettings';
+const getCrmConfig = () => window.globalConfig || {};
 
-const settingsCache = reactive({});
-const loadingAccounts = new Set();
+export function getCrmSettings() {
+  const config = getCrmConfig();
 
-const emptySettings = {
-  kanban_url: '',
-  cadastros_url: '',
-  agentes_url: '',
-};
-
-const normalizeSettings = data => ({
-  kanban_url: data?.kanban_url || '',
-  cadastros_url: data?.cadastros_url || '',
-  agentes_url: data?.agentes_url || '',
-});
-
-export function getCrmSettings(accountId) {
-  if (!accountId) {
-    return emptySettings;
-  }
-
-  if (!settingsCache[accountId] && !loadingAccounts.has(accountId)) {
-    loadingAccounts.add(accountId);
-
-    crmSettingsAPI
-      .get()
-      .then(response => {
-        settingsCache[accountId] = normalizeSettings(response.data);
-      })
-      .catch(() => {
-        settingsCache[accountId] = emptySettings;
-      })
-      .finally(() => {
-        loadingAccounts.delete(accountId);
-      });
-  }
-
-  return settingsCache[accountId] || emptySettings;
+  return {
+    kanban_url: config.CRM_KANBAN_URL || '',
+    cadastros_url: config.CRM_CADASTROS_URL || '',
+    agentes_url: config.CRM_AGENTES_URL || '',
+  };
 }
